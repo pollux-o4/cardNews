@@ -31,9 +31,9 @@
 ## 결과
 
 - 장점: 층이 섞이거나 안 쓰는 코드가 남으면 바로 드러난다. 기능 파일이 곧 테스트라 문서와 코드가 어긋나지 않는다
-- 한계: Biome 포맷은 아직 `lib/cards`와 `test`에만 적용했다. 나머지 파일의 옛 서식이 남아 있어 `npm run lint`는 CI에 넣지 않았다. 화면 확인은 브라우저 끝단 테스트 대신 Cloudflare 미리보기를 눈으로 본다
+- 한계: Biome 포맷은 아직 `lib/cards`와 `test`에만 적용했다. 나머지 파일의 옛 서식이 남아 있어 CI에는 knip과 dependency-cruiser만 넣고 `npm run lint`는 넣지 않았다. 화면 확인은 브라우저 끝단 테스트 대신 Cloudflare 미리보기를 눈으로 본다
 
 ## 재검토 조건
 
 - 브라우저 내려받기가 되는 환경이 생기면 Playwright로 EDIT-001의 주요 흐름을 끝단 테스트로 옮긴다
-- 저장소 전체 포맷을 맞추면 `npm run static`을 CI에 넣는다
+- 저장소 전체 포맷을 맞추면 CI 단계를 `npm run static`으로 바꾼다
