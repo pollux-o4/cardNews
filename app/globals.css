@@ -51,7 +51,7 @@ button:active,.btn:active{transform:scale(.97)}
 @media(min-width:600px){.hero .cta{flex-direction:row}}
 @media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:80px 24px 56px}}
 .band{background:var(--soft);padding:72px 0}
-.sec{padding:72px 0}
+.sec{padding-block:72px}
 .sec h2,.band h2{font-size:clamp(28px,5.5vw,40px);line-height:1.12;font-weight:800}
 .sec .sub,.band .sub{color:var(--sub);margin-top:14px;font-size:17px;line-height:1.65}
 .steps{display:grid;gap:16px;margin-top:36px}
