@@ -12,6 +12,7 @@ pollux-o4/memoivy와 같은 방식이다. 1인 개발이라 사용자는 출시 
 - 두 브랜치만 상시 유지한다. hotfix도 `dev`에서 패치 버전을 올려 같은 길로 낸다.
 - 저장소의 "병합 후 브랜치 자동 삭제"는 끈다. 켜 두면 출시 PR 병합 때 `dev`가 지워진다.
 - 체크포인트는 브랜치 대신 태그로 남긴다.
+- 첫 출시 전에는 Cloudflare Pages의 운영 브랜치(Production branch)를 `dev`로 두고 써 본다. 첫 출시 PR을 병합할 때 `main`으로 바꾼다.
 
 ## 출시
 1. `dev`에서 `package.json`의 `version`을 올리는 커밋: `chore(release): 버전 0.2.0`
