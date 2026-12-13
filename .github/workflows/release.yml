@@ -1,0 +1,32 @@
+name: Release
+# dev→main squash 병합이 곧 출시다. package.json 버전으로 태그와 GitHub Release를 만들고,
+# Release 본문은 squash 커밋 본문을 그대로 쓴다. 사이트 배포는 Cloudflare Pages가 main을 보고 한다(docs/release.md).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: plan
+        run: node scripts/release-plan.mjs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          git log -1 --format=%b > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "카드뉴스 메이커 $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

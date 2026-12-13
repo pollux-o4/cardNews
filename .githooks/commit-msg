@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 커밋 메시지 규칙은 scripts/commit-policy.mjs 한 곳에서 정한다(docs/release.md).
+set -euo pipefail
+exec node "$(git rev-parse --show-toplevel)/scripts/commit-policy.mjs" --message-file "$1"

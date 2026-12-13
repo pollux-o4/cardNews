@@ -1,0 +1,50 @@
+name: CI
+# dev 푸시와 PR에서 커밋 규칙·테스트·빌드를 확인한다. dev→main PR은 출시 버전도 확인한다(docs/release.md).
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 커밋 규칙
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "비교할 이전 커밋이 없어 건너뜀"
+          else
+            node scripts/commit-policy.mjs --range "$BASE..$HEAD"
+          fi
+      - run: npm test
+      - run: npm run build
+
+  release-version:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: 아직 출시하지 않은 버전인지 확인
+        run: node scripts/release-plan.mjs
