@@ -195,6 +195,10 @@ dialog .ad{margin:14px 0}
 #authBtn[hidden]{display:none!important}
 #authBtn.in{border-color:var(--line)}
 .auth-list{display:grid;gap:10px;margin-top:20px}
+#authDlg .hint{color:var(--sub);margin-top:6px}
+.auth-close{width:100%;margin-top:8px}
+.page-top{padding-top:48px}
+.page-h1{font-size:clamp(28px,5.5vw,40px);font-weight:800}
 .auth-list button{width:100%;min-height:52px;font-size:16px}
 .auth-kakao{background:#FEE500;border-color:#FEE500;color:#191919}
 .auth-google{background:#fff;border-color:#dadce0;color:#1f1f1f}

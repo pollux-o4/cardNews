@@ -4,17 +4,22 @@ import { useEffect, useState } from 'react';
 import { PURP, TPL } from '@/lib/cards/catalog';
 import { FONTS_READY, heroImages, tplCover } from '@/lib/cards/covers';
 
-function useCovers() {
-  const [covers, setCovers] = useState({});
+/** 브라우저에서만 그릴 수 있는 그림을 지금 한 번, 글꼴이 다 온 뒤 한 번 그린다 */
+function usePainted(paint, initial) {
+  const [value, setValue] = useState(initial);
   useEffect(() => {
     let alive = true;
-    const paint = () => { if (alive) setCovers(Object.fromEntries(TPL.map(t => [t.id, tplCover(t)]))); };
-    paint();
-    FONTS_READY().then(paint);
-    return () => { alive = false; };
-  }, []);
-  return covers;
+    const run = () => alive && setValue(paint());
+    run();
+    FONTS_READY().then(run);
+    return () => {
+      alive = false;
+    };
+  }, [paint]);
+  return value;
 }
+const paintCovers = () => Object.fromEntries(TPL.map(t => [t.id, tplCover(t)]));
+const useCovers = () => usePainted(paintCovers, {});
 
 function Card({ t, src }) {
   return (
@@ -49,17 +54,12 @@ export function TemplateGallery() {
 }
 
 export function HeroStack() {
-  const [imgs, setImgs] = useState([null, null, null]);
-  useEffect(() => {
-    let alive = true;
-    const paint = () => { if (alive) setImgs(heroImages()); };
-    paint();
-    FONTS_READY().then(paint);
-    return () => { alive = false; };
-  }, []);
+  const imgs = usePainted(heroImages, [null, null, null]);
   return (
     <div className="stack" id="heroStack" aria-label="카드뉴스 예시">
-      {imgs.map((s, i) => <img key={i} alt="" src={s || undefined} width="1080" height="1350" />)}
+      {imgs.map((s, i) => (
+        <img key={i} alt="" src={s || undefined} width="1080" height="1350" />
+      ))}
     </div>
   );
 }
