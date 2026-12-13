@@ -10,9 +10,11 @@
     "format": "biome check --write .",
     "knip": "knip",
     "depcruise": "depcruise app components lib --config .dependency-cruiser.cjs",
-    "static": "npm run lint && npm run knip && npm run depcruise",
+    "static": "npm run tokens:check && npm run lint && npm run knip && npm run depcruise",
     "check": "npm run static && npm test",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

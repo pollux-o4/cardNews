@@ -1,4 +1,6 @@
+import './tokens.css';
 import './globals.css';
+import tokens from '@/design/tokens.json';
 import { SITE_URL, SITE_NAME, SITE_DESC } from '@/lib/site';
 
 export const metadata = {
@@ -15,7 +17,10 @@ export const metadata = {
 
 export const viewport = {
   width: 'device-width', initialScale: 1,
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0f0f12' }],
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: tokens.color.bg.light },
+    { media: '(prefers-color-scheme: dark)', color: tokens.color.bg.dark },
+  ],
 };
 
 export default function RootLayout({ children }) {
