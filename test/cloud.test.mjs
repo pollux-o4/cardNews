@@ -1,7 +1,7 @@
 // BDD 시나리오(features/*.feature)를 단위 테스트로 옮긴 것 (TDD)
-import { test, describe } from 'node:test';
+import { test, describe } from 'vitest';
 import assert from 'node:assert/strict';
-import { PROVIDERS, redirectUrl, isConfigured, pickDeck, displayName, createCloud } from '../src/cloud.js';
+import { PROVIDERS, redirectUrl, isConfigured, pickDeck, displayName, createCloud } from '../lib/cloud.js';
 
 describe('소셜 로그인', () => {
   test('카카오와 구글 두 제공자를 보여 준다', () => {

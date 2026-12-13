@@ -1,19 +1,29 @@
 # 카드뉴스 메이커
 
-인스타그램 카드뉴스를 무료로 만드는 정적 웹앱입니다. 카카오·구글로 로그인하면 만들던 카드가 계정에 저장되어 다른 기기에서 이어서 쓸 수 있습니다. 로그인은 선택입니다.
+인스타그램 카드뉴스를 무료로 만드는 웹앱입니다. Next.js 정적 사이트로 만들어 Cloudflare Pages에 올립니다. 카카오·구글로 로그인하면 만들던 카드가 계정에 저장되어 다른 기기에서 이어서 쓸 수 있습니다. 로그인은 선택입니다.
 
 - 명세(SDD): [docs/spec.md](docs/spec.md)
 - 시나리오(BDD): [features/](features/)
 - 테스트(TDD): `npm install && npm test`
+- 개발 이력과 출시, 커밋 규칙: [docs/release.md](docs/release.md) (`dev`에서 작업, `dev → main` squash 병합이 출시)
+- 로컬 실행: `.env.example`을 `.env.local`로 복사해 값을 채우고 `npm run dev`
 
 ## 구조
-| 파일 | 역할 |
+| 경로 | 역할 |
 | --- | --- |
-| `index.html` | 앱 전체 (원래 claude.ai 아티팩트) |
-| `src/config.js` | Supabase 주소와 공개 키. 비워 두면 로그인 없이 동작 |
-| `src/cloud.js` | 덱 동기화 규칙과 Supabase 저장 |
-| `src/auth-ui.js`, `src/app-auth.js` | 로그인 버튼·창 |
+| `app/` | 페이지(홈, 템플릿, 사용법, 개인정보, 편집기), 사이트맵, robots |
+| `components/` | 상단 메뉴, 로그인 버튼(`AuthButton.jsx`), 편집기 틀, 템플릿 카드 |
+| `lib/editor/`, `lib/cards/` | 원래 아티팩트의 편집기와 카드 그리기 |
+| `lib/cloud.js`, `lib/deckStore.js` | 덱 동기화 규칙, 이 기기 저장 |
+| `lib/site.js` | 사이트 주소와 Supabase 설정 (환경변수에서 읽음) |
 | `supabase/migrations/0001_decks.sql` | `decks` 테이블과 RLS |
+
+환경변수 (`.env.example` 참고). 비밀값이 아니지만 코드에는 넣지 않습니다. Supabase 값이 비어 있으면 로그인 없이 동작합니다.
+| 이름 | 값 |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 배포 주소, 예: `https://cardnews-maker.pages.dev` |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase 공개 키 (`sb_publishable_...`) |
 
 ## 배포 설정 (계정 주인이 하는 일)
 
@@ -40,7 +50,8 @@
    - 승인된 리디렉션 URI: Callback URL
 3. 클라이언트 ID와 보안 비밀을 Supabase > Providers > Google에 넣고 켜기
 
-### 4. 호스팅 (Cloudflare Pages, 비공개 저장소 가능)
+### 4. 호스팅 (Cloudflare Pages)
 1. Workers & Pages > Create > Pages > Connect to Git > 이 저장소
-2. Framework preset: None, Build command: 비움, Build output directory: `/`
-3. 배포 주소(`https://<이름>.pages.dev`)를 위 `<site>` 자리에 넣기
+2. Framework preset: Next.js (Static HTML Export), Build command: `npm run build`, Build output directory: `out`, Production branch: `main` (`dev`는 미리보기 주소로 배포)
+3. Settings > Environment variables에 위 환경변수 세 개 넣기 (Production)
+4. 배포 주소(`https://<이름>.pages.dev`)를 위 `<site>` 자리에 넣고, 다르면 `NEXT_PUBLIC_SITE_URL`도 맞춘 뒤 다시 배포

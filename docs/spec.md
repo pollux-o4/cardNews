@@ -10,14 +10,18 @@
 | --- | --- |
 | 카카오, 구글 OAuth 로그인 (Supabase Auth) | 이메일·비밀번호 가입 |
 | 사용자당 카드뉴스 1벌(덱) 클라우드 저장 | 여러 덱 관리, 공유 링크 |
-| 정적 호스팅 (GitHub Pages) | 서버 코드 |
+| Next.js 정적 사이트 (Cloudflare Pages) + 검색 최적화 | 서버 코드 |
 | 아티팩트 밖에서 PNG 내려받기 | 배경 사진의 클라우드 저장 (사진은 지금처럼 기기 밖으로 나가지 않음) |
 
 ## 구조
-- `index.html`: 기존 앱. 저장 시점(`store`)에 `cardnews:deck` 이벤트를 보내고, `window.CardNews`로 덱을 읽고 바꾸는 창구를 연다.
-- `src/cloud.js`: 순수 함수와 Supabase 클라이언트를 감싼 저장 모듈. 브라우저와 Node 테스트에서 같은 코드를 쓴다.
-- `src/app-auth.js`: 로그인 버튼·창, 로그인 상태 표시, 덱 동기화를 화면에 잇는다.
-- `src/config.js`: Supabase 주소와 공개 키(publishable key). 공개되어도 되는 값이고, 데이터는 RLS로 지킨다.
+Next.js App Router, `output: 'export'`로 정적 HTML을 `out/`에 만든다.
+- 소개 페이지(검색 대상): `/` 홈, `/templates/` 템플릿, `/guide/` 사용법·자주 묻는 질문, `/privacy/` 개인정보 처리방침. 페이지마다 제목·설명·대표 주소(canonical)·공유 이미지를 갖고, 홈은 WebApplication, 사용법은 FAQPage 구조화 데이터를 담는다. `sitemap.xml`, `robots.txt`도 만든다.
+- 편집기: `/editor/`. 검색에서 뺀다(noindex). `?tpl=<id>`로 오면 그 템플릿으로 바로 연다.
+- `lib/editor/`, `lib/cards/`: 원래 아티팩트의 편집기와 카드 그리기 코드. 저장할 때 `cardnews:deck` 이벤트를 보내고, `cardnews:deck-replaced` 이벤트를 받으면 덱을 다시 읽는다.
+- `lib/deckStore.js`: 이 기기 저장소의 덱 읽기·바꾸기와 이벤트 이름.
+- `lib/cloud.js`: 동기화 규칙(순수 함수)과 Supabase 저장 모듈.
+- `components/AuthButton.jsx`: 로그인 버튼·창, 덱 동기화. 편집기와는 위 두 이벤트로만 이어진다.
+- `lib/site.js`: 사이트 주소와 Supabase 설정. 값은 환경변수 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`에서 읽고, 코드에는 넣지 않는다. 공개 키는 브라우저에 보여도 되는 값이고, 데이터는 RLS로 지킨다.
 - `supabase/migrations/0001_decks.sql`: `decks` 테이블과 RLS.
 
 ## 데이터
@@ -43,4 +47,4 @@ RLS: 본인 행만 select/insert/update/delete. 익명 사용자는 접근 불�
 OAuth 돌아올 주소 = 현재 페이지의 origin + pathname (해시·쿼리 제외). Supabase Auth의 Site URL과 Redirect URLs에 배포 주소를 넣는다.
 
 ## 설정이 비었을 때
-`config.js`에 주소·키가 없으면 로그인 버튼을 숨기고 기존 앱처럼 동작한다.
+Supabase 환경변수가 없으면 로그인 버튼을 숨기고 기존 앱처럼 동작한다.
