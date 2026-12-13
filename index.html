@@ -199,6 +199,15 @@ dialog .imgs img{width:72%;flex:none;border-radius:8px}
 dialog .ad{margin:14px 0}
 .toast{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translateX(-50%);max-width:calc(100vw - 32px);text-align:center;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:50}
 
+/* 로그인 */
+#authBtn{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex}
+#authBtn[hidden]{display:none!important}
+#authBtn.in{border-color:var(--line)}
+.auth-list{display:grid;gap:10px;margin-top:20px}
+.auth-list button{width:100%;min-height:52px;font-size:16px}
+.auth-kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.auth-google{background:#fff;border-color:#dadce0;color:#1f1f1f}
+
 /* 사용법 */
 .doc{max-width:760px;margin:0 auto;padding:48px 24px 72px}
 .doc h1{font-size:clamp(30px,6vw,44px);font-weight:800;line-height:1.1}
@@ -288,6 +297,7 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
     <a class="logo" href="#home"><i></i>카드뉴스 메이커</a>
     <a class="link" href="#templates" data-r="templates">템플릿</a>
     <a class="link" href="#guide" data-r="guide">사용법</a>
+    <button class="btn ghost" id="authBtn" type="button" hidden>로그인</button>
     <a class="btn pri" href="#start" id="navCta">무료로 만들기</a>
   </div>
 </nav>
@@ -302,7 +312,7 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
         <a class="btn pri" href="#start">지금 무료로 만들기</a>
         <a class="btn" href="#templates">템플릿 둘러보기</a>
       </div>
-      <div class="meta"><span>가입 없음</span><span>워터마크 없음</span><span>1080px PNG</span></div>
+      <div class="meta"><span>가입 없이도 OK</span><span>워터마크 없음</span><span>1080px PNG</span></div>
     </div>
     <div class="stack" id="heroStack" aria-label="카드뉴스 예시"></div>
   </div>
@@ -474,7 +484,7 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
     <h2>자주 묻는 질문</h2>
     <details><summary>정말 무료인가요?</summary><p>네. 광고로 운영되고, 가입이나 결제 없이 모든 기능을 쓸 수 있어요.</p></details>
     <details><summary>만든 카드에 워터마크가 들어가나요?</summary><p>아니요. 계정 이름을 넣었을 때만 그 이름이 표시돼요.</p></details>
-    <details><summary>쓰던 내용은 어디에 저장되나요?</summary><p>지금 쓰는 브라우저에만 저장돼요. 다른 기기에서는 보이지 않고, 넣은 사진은 새로고침하면 다시 넣어야 해요.</p></details>
+    <details><summary>쓰던 내용은 어디에 저장되나요?</summary><p>지금 쓰는 브라우저에 저장돼요. 카카오나 구글로 로그인하면 글과 디자인이 계정에도 저장돼 다른 기기에서 이어서 쓸 수 있어요. 넣은 사진은 기기 밖으로 나가지 않아서, 새로고침하거나 다른 기기에서는 다시 넣어야 해요.</p></details>
     <details><summary>휴대폰에서 저장이 안 돼요.</summary><p>저장 창이 뜨지 않으면 이미지가 화면에 표시돼요. 이미지를 길게 눌러 사진에 저장하세요.</p></details>
     <details><summary>어떤 크기로 저장되나요?</summary><p>세로 4:5는 1080×1350, 정사각은 1080×1080 픽셀이에요. 인스타그램 권장 크기예요.</p></details>
     <div class="ad banner">광고 영역</div>
@@ -485,7 +495,10 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
 <section data-view="privacy" hidden>
   <div class="doc">
     <h1>개인정보 처리 안내</h1>
-    <p>카드뉴스 메이커는 회원가입이 없고, 입력한 글과 사진을 서버로 보내지 않습니다. 작성 중인 글은 사용자의 브라우저 저장소에만 보관됩니다.</p>
+    <p>카드뉴스 메이커는 로그인하지 않아도 모든 기능을 쓸 수 있습니다. 이때 작성 중인 글은 사용자의 브라우저 저장소에만 보관됩니다.</p>
+    <h2>로그인할 때</h2>
+    <p>카카오 또는 구글로 로그인하면, 해당 서비스가 알려 주는 이름(닉네임), 이메일, 프로필 사진과 계정 식별값을 받아 로그인에 씁니다. 작성 중인 카드의 글과 디자인 설정은 다른 기기에서 이어 쓸 수 있도록 Supabase 서버에 저장되며, 본인만 볼 수 있습니다. 배경 사진은 서버로 보내지 않습니다.</p>
+    <p>로그아웃해도 이 기기의 글은 남습니다. 계정과 저장된 카드를 지우고 싶다면 아래 문의처로 알려 주세요.</p>
     <h2>광고</h2>
     <p>이 서비스는 광고로 운영됩니다. 광고 제공 업체는 맞춤 광고를 위해 쿠키를 사용할 수 있으며, 브라우저 설정에서 쿠키를 거부할 수 있습니다.</p>
     <h2>문의</h2>
@@ -523,6 +536,13 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
   </div>
   <div class="kpad" id="kpad" role="group" aria-label="키패드"></div>
 </div>
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <h3 id="authTitle">로그인하고 계정에 저장하기</h3>
+  <p class="hint" id="authSub" style="color:var(--sub);margin-top:6px"></p>
+  <div class="auth-list" id="authProviders"></div>
+  <div id="authOutBox" hidden><button class="ink" id="authOut" type="button" style="width:100%">로그아웃</button></div>
+  <button class="ghost" id="authClose" type="button" style="width:100%;margin-top:8px">닫기</button>
+</dialog>
 <dialog id="dlg">
   <h3 id="dlgT">저장했어요</h3>
   <p class="hint" id="dlgB" style="color:var(--sub);margin-top:6px"></p>
@@ -536,7 +556,7 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
 const $=id=>document.getElementById(id);
 const uid=()=>Math.random().toString(36).slice(2);
 // ---------- 공통 규칙: 한 곳에서만 정한다 (SSOT) ----------
-const KEYS={deck:'cardnews-v3',v2:'cardnews-v2',v1:'cardnews-v1',tour:'cardnews-tour2',kbd:'cardnews-kbd',kbh:'cardnews-kbh'};
+const KEYS={deck:'cardnews-v3',deckAt:'cardnews-v3-at',v2:'cardnews-v2',v1:'cardnews-v1',tour:'cardnews-tour2',kbd:'cardnews-kbd',kbh:'cardnews-kbh'};
 const Store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}}};
 const FIELDS={kicker:'머리말',title:'제목',body:'본문'};
 const normField=(f,v)=>f==='kicker'?v.replace(/\n/g,' '):v;          // 머리말은 한 줄
@@ -613,7 +633,9 @@ let hist=[],lastJ=null,pend=null,ht;
 const store=()=>{const j=JSON.stringify(S);
   if(lastJ&&j!==lastJ){if(pend===null)pend=lastJ;clearTimeout(ht);ht=setTimeout(()=>{hist.push(pend);if(hist.length>40)hist.shift();pend=null;updUndo()},450)}
   lastJ=j;clearTimeout(store.t);store.t=setTimeout(saveNow,300)};
-const saveNow=()=>{clearTimeout(store.t);if(lastJ)Store.set(KEYS.deck,lastJ)};
+const saveNow=()=>{clearTimeout(store.t);if(!lastJ)return;
+  if(Store.get(KEYS.deck)!==lastJ){Store.set(KEYS.deck,lastJ);Store.set(KEYS.deckAt,Date.now()); // 바뀐 때만 시각을 남기고 계정 저장에 알린다
+    try{dispatchEvent(new CustomEvent('cardnews:deck',{detail:{deck:JSON.parse(lastJ)}}))}catch(e){}}};
 addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 function updUndo(){const b=document.getElementById('undo');if(b)b.disabled=!hist.length&&pend===null}
 function undo(){clearTimeout(ht);if(pend!==null){hist.push(pend);pend=null}const p=hist.pop();if(!p)return;
@@ -1254,7 +1276,9 @@ function dialog(title,body,blobs){
 async function saveIdx(list){
   const blobs=await Promise.all(list.map(blobOf));
   const manual=b=>dialog('이미지를 길게 눌러 저장하세요','컴퓨터에서는 이미지를 마우스 오른쪽 버튼으로 눌러 저장하세요.',b);
-  if(!dl){manual(blobs);return}
+  if(!dl){ // claude.ai 밖: 브라우저 내려받기, 막히면 이미지를 길게 눌러 저장
+    list.forEach((i,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blobs[n]);a.download=fname(i);document.body.appendChild(a);a.click();a.remove()});
+    dialog('저장했어요','내려받기가 시작되지 않았다면 아래 이미지를 길게 누르거나(휴대폰) 마우스 오른쪽 버튼으로 눌러 저장하세요.',blobs);return}
   for(let n=0;n<list.length;n++){
     try{await dl.save({filename:fname(list[n]),data:blobs[n]})}
     catch(e){if(e&&e.code==='declined'){toast('저장을 취소했어요');return}manual(blobs.slice(n));return}
@@ -1296,6 +1320,14 @@ addEventListener('resize',()=>{if(curView==='editor')inkTab()});
   if(!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   els.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)})})();
+// 로그인 모듈(src/app-auth.js)이 덱을 읽고 바꾸는 창구
+window.CardNews={
+  local:()=>({deck:S,at:+Store.get(KEYS.deckAt)||0}),
+  setDeck:(d,at)=>{if(!d||!Array.isArray(d.slides)||!d.slides.length)return;if(edit)closeInline(true);
+    S=d;S.cur=Math.min(S.cur||0,S.slides.length-1);imgs.clear();hist=[];pend=null;lastJ=JSON.stringify(S);
+    Store.set(KEYS.deck,lastJ);Store.set(KEYS.deckAt,at||Date.now());stripN=-1;updUndo();route();if(curView==='editor')render()},
+  toast:m=>toast(m)
+};
 route();
 renderAllTpl();
 const fl=['Black Han Sans','Do Hyeon','Gowun Batang'].map(f=>document.fonts.load(`40px "${f}"`))
@@ -1304,5 +1336,6 @@ Promise.allSettled(fl).then(()=>{renderAllTpl();render()});
 }
 
 </script>
+<script type="module" src="src/app-auth.js"></script>
 </body>
 </html>
