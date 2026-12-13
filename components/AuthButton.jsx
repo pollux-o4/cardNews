@@ -4,14 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { PROVIDERS, isConfigured, displayName, pickDeck, createCloud } from '@/lib/cloud';
 import { readLocal, replaceDeck, EVENTS } from '@/lib/deckStore';
 import { SUPABASE } from '@/lib/site';
+import { toast } from '@/lib/ui/toast';
 
 const loadSupabase = () => import('@supabase/supabase-js').then(m => m.createClient);
-
-export function toast(m) {
-  let t = document.querySelector('.toast');
-  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 1800);
-}
 
 export default function AuthButton({ config = SUPABASE, getCreateClient = loadSupabase }) {
   const [ready, setReady] = useState(false);
