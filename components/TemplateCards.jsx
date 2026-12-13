@@ -1,7 +1,8 @@
 'use client';
 // 템플릿 표지 그림은 브라우저에서 그린다 (편집기와 같은 코드). 이름과 설명은 미리 만든 HTML에 들어가 검색에 잡힌다
 import { useEffect, useState } from 'react';
-import { TPL, PURP, tplCover, heroImages, FONTS_READY } from '@/lib/cards/core';
+import { PURP, TPL } from '@/lib/cards/catalog';
+import { FONTS_READY, heroImages, tplCover } from '@/lib/cards/covers';
 
 function useCovers() {
   const [covers, setCovers] = useState({});
