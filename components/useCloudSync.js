@@ -1,5 +1,5 @@
 'use client';
-// 로그인 상태와 계정 저장 연결 (SYNC-002·SYNC-003). 로그인하면 이 기기의 덱과 계정의 덱을 맞추고, 바뀔 때마다 계정에 저장한다
+// 로그인 상태와 계정 저장 연결 (SYNC-001). 로그인하면 이 기기의 덱과 계정의 덱을 맞추고, 바뀔 때마다 계정에 저장한다
 import { useEffect, useRef, useState } from 'react';
 import { createCloud, isConfigured, pickDeck } from '@/lib/cloud';
 import { EVENTS, readLocal, replaceDeck } from '@/lib/deckStore';
