@@ -17,6 +17,8 @@ export const metadata = {
 
 export const viewport = {
   width: 'device-width', initialScale: 1,
+  // 사이트가 밝음·어두움을 직접 갖는다고 알린다 (브라우저 강제 다크 모드가 이 표시를 따르면 다시 칠하지 않는다)
+  colorScheme: 'light dark',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: tokens.color.bg.light },
     { media: '(prefers-color-scheme: dark)', color: tokens.color.bg.dark },
