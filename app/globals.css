@@ -43,7 +43,7 @@ button:active,.btn:active{transform:scale(.97)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px;color:var(--sub)}
 .hero .meta span::before{content:"✓ ";color:var(--acc);font-weight:700}
 .stack{position:relative;overflow:hidden;margin:0 -24px;height:clamp(300px,78vw,480px);display:grid;place-items:center}
-.stack img{position:absolute;width:min(48%,280px);border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.22);transition:transform .5s}
+.stack img{position:absolute;width:min(48%,280px);height:auto;aspect-ratio:4/5;background:var(--soft);border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.22);transition:transform .5s}
 .stack img:nth-child(1){transform:translateX(-36%) rotate(-8deg)}
 .stack img:nth-child(2){transform:translateX(36%) rotate(7deg)}
 .stack img:nth-child(3){transform:translateY(-2%);z-index:2}
@@ -63,7 +63,7 @@ button:active,.btn:active{transform:scale(.97)}
 .rail{overscroll-behavior-x:contain;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:4px 24px 16px;margin:32px -24px 0;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .tcard{flex:none;width:min(62vw,240px);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;border-radius:var(--r);display:block;min-height:0;cursor:pointer}
-.tcard img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tcard img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--soft);display:block;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .tcard strong{display:block;margin-top:14px;font-size:16px}
 .tcard small{color:var(--sub);font-size:14px;font-weight:400}
 .feats{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -283,6 +283,4 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
 /* ---- Next.js 옮기며 더한 것 ---- */
 @media(max-width:999px){body.in-editor .nav{display:none}}
 .tcard{text-decoration:none;color:inherit}
-.tcard img{aspect-ratio:4/5;background:var(--soft);object-fit:cover}
-.stack img{aspect-ratio:4/5;background:var(--soft)}
 .ed-host{display:contents}
