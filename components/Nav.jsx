@@ -1,3 +1,4 @@
+import { NAV_LINKS } from '@/lib/site';
 import AuthButton from './AuthButton';
 import NavCta from './NavCta';
 
@@ -6,9 +7,14 @@ export default function Nav({ current }) {
   return (
     <nav className="nav" id="nav">
       <div className="wrap">
-        <a className="logo" href="/"><i></i>카드뉴스 메이커</a>
-        <a className="link" href="/templates/" aria-current={current === 'templates' ? 'page' : undefined}>템플릿</a>
-        <a className="link" href="/guide/" aria-current={current === 'guide' ? 'page' : undefined}>사용법</a>
+        <a className="logo" href="/">
+          <i></i>카드뉴스 메이커
+        </a>
+        {NAV_LINKS.map(l => (
+          <a key={l.key} className="link" href={l.href} aria-current={current === l.key ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))}
         <AuthButton />
         <NavCta />
       </div>

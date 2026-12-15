@@ -17,10 +17,14 @@
 Next.js App Router, `output: 'export'`로 정적 HTML을 `out/`에 만든다.
 - 소개 페이지(검색 대상): `/` 홈, `/templates/` 템플릿, `/guide/` 사용법·자주 묻는 질문, `/privacy/` 개인정보 처리방침. 페이지마다 제목·설명·대표 주소(canonical)·공유 이미지를 갖고, 홈은 WebApplication, 사용법은 FAQPage 구조화 데이터를 담는다. `sitemap.xml`, `robots.txt`도 만든다.
 - 편집기: `/editor/`. 검색에서 뺀다(noindex). `?tpl=<id>`로 오면 그 템플릿으로 바로 연다.
-- `lib/editor/`, `lib/cards/`: 원래 아티팩트의 편집기와 카드 그리기 코드. 저장할 때 `cardnews:deck` 이벤트를 보내고, `cardnews:deck-replaced` 이벤트를 받으면 덱을 다시 읽는다.
-- `lib/deckStore.js`: 이 기기 저장소의 덱 읽기·바꾸기와 이벤트 이름.
+- `lib/cards/`: 카드 그리기 엔진. 다른 폴더를 가져오지 않는 맨 아래 층이다(dependency-cruiser로 지킨다).
+  - `catalog.js` 템플릿·테마·글꼴·카드 종류·비율의 원본, `emphasis.js` `*강조*` 문법, `looks.js` 강조·꾸밈·목록 표시(전략 표), `text.js` 줄바꿈과 글자 폭 기억, `render.js` 카드 한 장 그리기, `covers.js` 소개 페이지용 표지 그림.
+- `lib/editor/`: 편집기. `editor.js`가 아래 모듈을 이어 붙이는 자리(Composition Root)다.
+  - `markup.js` 화면 틀, `input/hangul.js` 두벌식 조합(순수 함수), `input/keypad.js` 자판 그림, `tour.js` 처음 안내, `exporter.js` PNG 저장. 되돌리기 기록은 `lib/deck/history.js`.
+  - 저장할 때 `cardnews:deck` 이벤트를 보내고, `cardnews:deck-replaced` 이벤트를 받으면 덱을 다시 읽는다.
+- `lib/deckStore.js`: 이 기기 저장소의 덱 읽기·바꾸기와 이벤트 이름(SSoT).
 - `lib/cloud.js`: 동기화 규칙(순수 함수)과 Supabase 저장 모듈.
-- `components/AuthButton.jsx`: AUTH-001 로그인 버튼·창. useAccount가 세션·덱 동기화 담당. 편집기와는 위 두 이벤트로만 이어진다.
+- `components/useCloudSync.js`: 로그인 상태와 덱 동기화 훅. `components/AuthButton.jsx`는 보여 주기만 한다. 편집기와는 위 두 이벤트로만 이어진다.
 - `lib/site.js`: 사이트 주소와 Supabase 설정. 값은 환경변수 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`에서 읽고, 코드에는 넣지 않는다. 공개 키는 브라우저에 보여도 되는 값이고, 데이터는 RLS로 지킨다.
 - `supabase/migrations/0001_decks.sql`: `decks` 테이블과 RLS.
 
@@ -48,3 +52,16 @@ OAuth 돌아올 주소 = 현재 페이지의 origin + pathname (해시·쿼리 �
 
 ## 설정이 비었을 때
 Supabase 환경변수가 없으면 로그인 창에서 제공자를 비활성화하고 기기 저장을 안내한다.
+
+## 계약과 검증
+행동 계약은 `docs/specs/behavior/`에 ID별로 두고, 같은 ID의 기능 파일(`features/ID.feature`)을 @amiceli/vitest-cucumber로 그대로 실행한다(`test/ID.feature.test.js`).
+
+| ID | 계약 |
+| --- | --- |
+| AUTH-001 | 소셜 로그인 |
+| SYNC-001 | 계정에 카드뉴스 저장 |
+| EDIT-001 | 편집기에서 카드뉴스 만들기 |
+| INPUT-001 | 편집기 자판으로 한글 쓰기 |
+| CARD-001 | 카드 글 강조와 크기 맞춤 |
+
+검사: `npm run static`(Biome·knip·dependency-cruiser), `npm test`. 도구를 고른 이유는 `docs/decisions/tooling/ADR-0001--static-checks-and-gherkin--current.md`.

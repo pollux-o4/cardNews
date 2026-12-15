@@ -1,5 +1,5 @@
-import { test, describe, expect } from 'vitest';
-import { messageErrors, issueLinks } from '../scripts/commit-policy.mjs';
+import { describe, expect, test } from 'vitest';
+import { issueLinks, messageErrors } from '../scripts/commit-policy.mjs';
 
 describe('커밋 메시지 규칙', () => {
   test('type(scope): 명사형 한국어 제목은 통과', () => {
@@ -8,8 +8,14 @@ describe('커밋 메시지 규칙', () => {
     expect(messageErrors('feat(auth): 카카오 로그인 추가\n\nIssue: none')).toEqual([]);
   });
   test('서술형 끝맺음·영어 제목·형식 없는 제목은 거부', () => {
-    for (const m of ['feat(auth): 카카오 로그인을 추가했다\n\nIssue: none', 'fix: 저장 오류를 고칩니다\n\nIssue: none',
-      'docs: 설명을 바꿨어요', 'docs: update readme', '로그인 추가', 'feature(auth): 로그인 추가\n\nIssue: none']) {
+    for (const m of [
+      'feat(auth): 카카오 로그인을 추가했다\n\nIssue: none',
+      'fix: 저장 오류를 고칩니다\n\nIssue: none',
+      'docs: 설명을 바꿨어요',
+      'docs: update readme',
+      '로그인 추가',
+      'feature(auth): 로그인 추가\n\nIssue: none',
+    ]) {
       expect(messageErrors(m).length).toBeGreaterThan(0);
     }
   });

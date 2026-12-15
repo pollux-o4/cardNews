@@ -6,7 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "knip": "knip",
+    "depcruise": "depcruise app components lib --config .dependency-cruiser.cjs",
+    "static": "npm run tokens:check && npm run lint && npm run knip && npm run depcruise",
+    "check": "npm run static && npm test",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
     "e2e": "playwright test"
   },
   "dependencies": {
@@ -16,12 +24,16 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@amiceli/vitest-cucumber": "^8.0.1",
+    "@biomejs/biome": "^2.6.10",
     "@cucumber/gherkin": "^43.1.1",
     "@cucumber/messages": "^35.0.0",
     "@playwright/test": "^1.66.0",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.1",
+    "dependency-cruiser": "^18.9.1",
     "jsdom": "^31.2.0",
+    "knip": "^6.55.0",
     "vitest": "^5.1.2"
   },
   "version": "0.1.0",
