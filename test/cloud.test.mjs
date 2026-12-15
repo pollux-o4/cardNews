@@ -1,21 +1,15 @@
 // BDD 시나리오(features/*.feature)를 단위 테스트로 옮긴 것 (TDD)
 import { test, describe } from 'vitest';
 import assert from 'node:assert/strict';
-import { PROVIDERS, redirectUrl, isConfigured, pickDeck, displayName, createCloud } from '../lib/cloud.js';
+import { redirectUrl, isConfigured, pickDeck, displayName, createCloud } from '../lib/cloud.js';
 
 describe('소셜 로그인', () => {
-  test('카카오와 구글 두 제공자를 보여 준다', () => {
-    assert.deepEqual(Object.keys(PROVIDERS), ['kakao', 'google']);
-    assert.equal(PROVIDERS.kakao.label, '카카오로 시작하기');
-    assert.equal(PROVIDERS.google.label, 'Google로 시작하기');
-  });
-
   test('돌아올 주소는 해시와 쿼리를 뺀 지금 페이지 주소다', () => {
     assert.equal(redirectUrl({ origin: 'https://pollux-o4.github.io', pathname: '/cardnews-maker/' }), 'https://pollux-o4.github.io/cardnews-maker/');
     assert.equal(redirectUrl({ origin: 'http://localhost:8000', pathname: '/index.html' }), 'http://localhost:8000/index.html');
   });
 
-  test('설정이 비었거나 예시 값이면 로그인을 숨긴다', () => {
+  test('설정이 비었거나 예시 값이면 인증을 비활성화한다', () => {
     assert.equal(isConfigured(null), false);
     assert.equal(isConfigured({ supabaseUrl: '', supabaseKey: '' }), false);
     assert.equal(isConfigured({ supabaseUrl: 'https://YOUR-PROJECT.supabase.co', supabaseKey: 'x' }), false);
@@ -29,13 +23,31 @@ describe('소셜 로그인', () => {
     assert.equal(displayName({}), '내 계정');
   });
 
-  test('signIn은 제공자와 돌아올 주소를 Supabase에 넘긴다', async () => {
-    const calls = [];
-    const client = fakeClient({ onOAuth: a => calls.push(a) });
+  test('계정 전환 뒤 이전 조회와 대기 중인 저장을 무시한다', async () => {
+    const ups = [];
+    const timers = fakeTimers();
+    const client = fakeClient({ user: { id: 'a' }, onUpsert: r => ups.push(r) });
+    let notify;
+    client.auth.onAuthStateChange = cb => { notify = cb; };
+    const cloud = createCloud({ client, timers });
+    cloud.onAuth(() => {});
+    await cloud.refreshUser();
+    cloud.queueSave({ v: 1 });
+    const refresh = cloud.refreshUser();
+    notify('SIGNED_IN', { user: { id: 'b' } });
+    await refresh;
+    await timers.flush();
+    assert.equal(cloud.user.id, 'b');
+    assert.deepEqual(ups, []);
+  });
+
+  test('로그아웃 실패를 알리고 계정을 유지한다', async () => {
+    const client = fakeClient({ user: { id: 'a' } });
+    client.auth.signOut = async () => ({ error: new Error('offline') });
     const cloud = createCloud({ client });
-    await cloud.signIn('kakao', { origin: 'https://x.io', pathname: '/app/' });
-    assert.equal(calls[0].provider, 'kakao');
-    assert.equal(calls[0].options.redirectTo, 'https://x.io/app/');
+    await cloud.refreshUser();
+    await assert.rejects(cloud.signOut, /offline/);
+    assert.equal(cloud.user.id, 'a');
   });
 
   test('모르는 제공자는 거절한다', async () => {
@@ -128,11 +140,10 @@ describe('계정 저장', () => {
 });
 
 // ---------- 가짜 Supabase 클라이언트 ----------
-function fakeClient({ user = null, row = null, onOAuth, onUpsert, upsertError = null } = {}) {
+function fakeClient({ user = null, row = null, onUpsert, upsertError = null } = {}) {
   return {
     auth: {
       getUser: async () => ({ data: { user }, error: null }),
-      signInWithOAuth: async a => { onOAuth && onOAuth(a); return { data: {}, error: null }; },
       signOut: async () => ({ error: null }),
       onAuthStateChange: cb => ({ data: { subscription: { unsubscribe() {} } } }),
     },
