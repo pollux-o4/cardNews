@@ -52,6 +52,7 @@ for (const row of scenario.examples[0].tableBody) {
     await button(label).click();
     const params = new URL((await authorize).url()).searchParams;
     expect(params.get('provider')).toBe(provider);
+    expect(params.get('scope')).toBe(provider === 'kakao' ? 'profile_nickname' : null);
     expect(params.get('redirect_to')).toBe(baseURL + '/');
     await expect(button(user.user_metadata.full_name)).toBeVisible();
     await page.reload();
