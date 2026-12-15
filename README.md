@@ -36,12 +36,12 @@
 2. 로그인 제공자에 쓸 돌아올 주소(Callback URL): `https://<ref>.supabase.co/auth/v1/callback`
 
 ### 2. 카카오 (developers.kakao.com)
-1. 내 애플리케이션 > 애플리케이션 추가
-2. 앱 설정 > 플랫폼 > Web: 사이트 도메인에 `<site>` 등록
-3. 제품 설정 > 카카오 로그인: 활성화, Redirect URI에 Callback URL 등록
-4. 동의항목: 닉네임, 프로필 사진 (이메일은 비즈 앱 전환이 필요해서 선택)
-5. 앱 설정 > 앱 키의 REST API 키 = Client ID, 보안 > Client Secret 생성·활성화 = Client Secret
-6. Supabase Authentication > Sign In / Providers > Kakao에 넣고 켜기. 이메일 동의항목을 안 받았다면 "Allow users without an email"도 켜기
+1. 앱 생성 시 대표 도메인에 `<site>`를 입력합니다.
+2. 앱 > 플랫폼 키 > REST API 키에서 카카오 로그인 리다이렉트 URI에 Callback URL을 등록합니다.
+3. 제품 설정 > 카카오 로그인 > 일반에서 사용 설정을 켭니다.
+4. 동의항목에서 닉네임을 선택 동의로 설정합니다.
+5. 같은 REST API 키의 카카오 로그인용 클라이언트 시크릿을 확인합니다.
+6. Supabase Authentication > Sign In / Providers > Kakao에서 REST API 키와 로그인용 시크릿을 등록하고 Allow users without an email을 켭니다.
 
 ### 3. 구글 (console.cloud.google.com)
 1. API 및 서비스 > OAuth 동의 화면 구성 (외부, 앱 이름 "카드뉴스 메이커")
