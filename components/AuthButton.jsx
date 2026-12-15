@@ -75,7 +75,7 @@ export default function AuthButton({ config = SUPABASE, getCreateClient }) {
         {name || '로그인'}
       </button>
       <dialog onClose={() => { setOpen(false); setEnabled(null); setError(''); }} id="authDlg" ref={dlg} aria-labelledby="authTitle">
-        <h3 id="authTitle">{user ? `${name}님으로 로그인했어요` : '로그인하고 계정에 저장하기'}</h3>
+        <h3 id="authTitle">{user ? `로그인한 계정 · ${name}` : '로그인하고 계정에 저장하기'}</h3>
         <p className="hint" style={{ color: 'var(--sub)', marginTop: 6 }}>
           {user ? '만든 카드는 계정에도 저장돼요. 다른 기기에서 로그인하면 이어서 쓸 수 있어요.'
             : '로그인하면 다른 기기에서도 만들던 카드를 이어서 편집할 수 있어요.'}
