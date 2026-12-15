@@ -1,13 +1,15 @@
 // 검색에 잡혀야 할 내용이 미리 그린 HTML에 들어가는지 확인
-import { test, describe, expect, afterEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
-import Home from '../app/page.jsx';
-import Templates, { metadata as tplMeta } from '../app/templates/page.jsx';
-import Guide, { metadata as guideMeta, FAQ } from '../app/guide/page.jsx';
+
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, describe, expect, test } from 'vitest';
 import { metadata as edMeta } from '../app/editor/page.jsx';
+import Guide, { FAQ, metadata as guideMeta } from '../app/guide/page.jsx';
 import { metadata as rootMeta } from '../app/layout.jsx';
-import sitemap from '../app/sitemap.js';
+import Home from '../app/page.jsx';
 import robots from '../app/robots.js';
+import sitemap from '../app/sitemap.js';
+import Templates, { metadata as tplMeta } from '../app/templates/page.jsx';
+
 afterEach(cleanup);
 
 describe('검색 최적화', () => {
@@ -22,7 +24,10 @@ describe('검색 최적화', () => {
   });
   test('페이지마다 다른 제목·설명·대표 주소와 공유 이미지를 갖는다', () => {
     expect(rootMeta.description).toMatch(/카드뉴스/);
-    for (const [m, path] of [[tplMeta, '/templates/'], [guideMeta, '/guide/']]) {
+    for (const [m, path] of [
+      [tplMeta, '/templates/'],
+      [guideMeta, '/guide/'],
+    ]) {
       expect(m.alternates.canonical).toBe(path);
       expect(m.openGraph.images[0].url).toBe('/opengraph-image.png');
       expect(m.description.length).toBeGreaterThan(40);
@@ -39,12 +44,12 @@ describe('검색 최적화', () => {
     const { container, getByRole } = render(<Templates />);
     expect(container.querySelectorAll('#tplGrid .tcard').length).toBe(10);
     getByRole('button', { name: '글귀 · 명언' }).click();
-    await new Promise(r => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
     expect(container.querySelectorAll('#tplGrid .tcard').length).toBe(2);
   });
   test('편집기는 검색에서 빼고, 사이트맵에는 소개 페이지만 넣는다', () => {
     expect(edMeta.robots).toEqual({ index: false, follow: true });
-    const urls = sitemap().map(u => new URL(u.url).pathname);
+    const urls = sitemap().map((u) => new URL(u.url).pathname);
     expect(urls).toEqual(['/', '/templates/', '/guide/', '/privacy/']);
     expect(robots().sitemap).toMatch(/\/sitemap\.xml$/);
   });

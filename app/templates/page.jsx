@@ -10,8 +10,8 @@ export default function Templates() {
   return (
     <>
       <Nav current="templates" />
-      <main className="wrap sec" style={{ paddingTop: 48 }}>
-        <h1 style={{ fontSize: 'clamp(28px,5.5vw,40px)', fontWeight: 800 }}>카드뉴스 템플릿</h1>
+      <main className="wrap sec page-top">
+        <h1 className="page-h1">카드뉴스 템플릿</h1>
         <p className="sub">누르면 그 템플릿으로 편집기가 열려요. 글과 색은 나중에 언제든 바꿀 수 있어요.</p>
         <TemplateGallery />
         <div className="ad banner">광고 영역</div>

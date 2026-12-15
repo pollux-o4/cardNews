@@ -1,0 +1,28 @@
+/* 자동 생성: design/tokens.json 을 고치고 npm run tokens 를 실행하세요 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f0f12);
+  --soft:light-dark(#f4f3f0,#18181c);
+  --ink:light-dark(#0f0f12,#f4f4f2);
+  --sub:light-dark(#62626a,#a3a3ab);
+  --line:light-dark(#e6e4df,#2a2a30);
+  --acc:#ff4b2b;
+  --accInk:#ffffff;
+  --paper:#ffffff;
+  --paperInk:#0f0f12;
+  --kakao-bg:#FEE500;
+  --kakao-ink:#191919;
+  --google-bg:#ffffff;
+  --google-line:#dadce0;
+  --google-ink:#1f1f1f;
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-xl:24px;
+  --r-pill:999px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.12);
+  --shadow-md:0 8px 24px rgba(0,0,0,.12);
+  --shadow-lg:0 24px 50px rgba(0,0,0,.22);
+  --font:Pretendard, "Noto Sans KR", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}

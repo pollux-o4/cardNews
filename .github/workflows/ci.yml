@@ -36,6 +36,8 @@ jobs:
           else
             node scripts/commit-policy.mjs --range "$BASE..$HEAD"
           fi
+      - name: 디자인 토큰, 안 쓰는 코드, 의존 방향
+        run: npm run tokens:check && npm run knip && npm run depcruise
       - run: npm test
       - run: npm run build
 
