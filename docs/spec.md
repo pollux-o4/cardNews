@@ -63,5 +63,7 @@ Supabase 환경변수가 없으면 로그인 창에서 제공자를 비활성화
 | EDIT-001 | 편집기에서 카드뉴스 만들기 |
 | INPUT-001 | 편집기 자판으로 한글 쓰기 |
 | CARD-001 | 카드 글 강조와 크기 맞춤 |
+| UI-001 | 카드 위 편집기와 화면 움직임 |
+| UI-002 | 실제 브라우저에서 카드 위 글 고치기 (브라우저 끝단) |
 
-검사: `npm run static`(Biome·knip·dependency-cruiser), `npm test`. 도구를 고른 이유는 `docs/decisions/tooling/ADR-0001--static-checks-and-gherkin--current.md`.
+검사: `npm run static`(Biome·knip·dependency-cruiser), `npm test`, 브라우저 끝단 `npm run build && npm run e2e`(ADR-0003). 도구를 고른 이유는 `docs/decisions/tooling/ADR-0001--static-checks-and-gherkin--current.md`.

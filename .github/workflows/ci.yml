@@ -41,6 +41,26 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  e2e:
+    # 브라우저 끝단 테스트(ADR-0003). auth(AUTH-001, next dev)와 ui(UI-002, 정적 빌드 out/) 두 프로젝트
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
   release-version:
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-24.04

@@ -1,7 +1,7 @@
 import { describeFeature, loadFeature } from '@amiceli/vitest-cucumber';
 import { expect } from 'vitest';
 import { CARD_TYPES, fromTpl, RATIOS, TPL } from '../lib/cards/catalog.js';
-import { toggleEm, words, wrapEm } from '../lib/cards/emphasis.js';
+import { words } from '../lib/cards/emphasis.js';
 import { draw } from '../lib/cards/render.js';
 
 // CARD-001 사례의 정본은 features/CARD-001.feature (명세: docs/specs/behavior/CARD-001--fit-and-emphasis.md)
@@ -20,21 +20,6 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('"1천만"과 "원"만 강조 조각이다', () => {
       expect(parts.filter((p) => p.em).map((p) => p.t)).toEqual(['1천만', '원']);
-    });
-  });
-
-  Scenario('강조 버튼은 고른 글자를 별표로 감싸고 낱말 칩은 강조를 켜고 끈다', ({ Given, When, Then }) => {
-    let text;
-    Given('글 "작은 습관이 큰 차이"가 있다', () => {
-      text = '작은 습관이 큰 차이';
-    });
-    When('"큰"을 골라 강조하고 "습관이" 칩을 누르면', () => {
-      const a = text.indexOf('큰');
-      text = wrapEm(text, a, a + 1).v;
-      text = toggleEm(text, 1);
-    });
-    Then('글은 "작은 *습관이* *큰* 차이"가 된다', () => {
-      expect(text).toBe('작은 *습관이* *큰* 차이');
     });
   });
 

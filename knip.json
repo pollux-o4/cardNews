@@ -1,20 +1,15 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "app/**/*.{js,jsx}",
-    "scripts/*.mjs",
-    "test/**/*.{js,jsx,mjs}"
-  ],
+  "entry": ["app/**/*.{js,jsx}", "scripts/*.mjs", "test/**/*.{js,jsx,mjs}", "e2e/*.{js,mjs}"],
   "project": [
     "app/**/*.{js,jsx}",
     "components/**/*.{js,jsx}",
     "lib/**/*.js",
     "scripts/*.mjs",
-    "test/**/*.{js,jsx,mjs}"
+    "test/**/*.{js,jsx,mjs}",
+    "e2e/*.{js,mjs}"
   ],
   "paths": {
-    "@/*": [
-      "./*"
-    ]
+    "@/*": ["./*"]
   }
 }

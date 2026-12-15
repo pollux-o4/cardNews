@@ -15,7 +15,7 @@
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "tokens": "node scripts/tokens.mjs",
     "tokens:check": "node scripts/tokens.mjs --check",
-    "e2e": "playwright test"
+    "e2e": "bddgen && playwright test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -34,6 +34,7 @@
     "dependency-cruiser": "^18.9.1",
     "jsdom": "^31.2.0",
     "knip": "^6.55.0",
+    "playwright-bdd": "^9.2.1",
     "vitest": "^5.1.2"
   },
   "version": "0.1.0",
