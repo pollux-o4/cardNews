@@ -55,3 +55,5 @@
 2. Framework preset: Next.js (Static HTML Export), Build command: `npm run build`, Build output directory: `out`, Production branch: `main` (`dev`는 미리보기 주소로 배포)
 3. Settings > Environment variables에 위 환경변수 세 개 넣기 (Production)
 4. 배포 주소(`https://<이름>.pages.dev`)를 위 `<site>` 자리에 넣고, 다르면 `NEXT_PUBLIC_SITE_URL`도 맞춘 뒤 다시 배포
+
+AUTH-001 브라우저 검증은 `npx playwright install chromium` 후 `npm run e2e`로 실행합니다. 실제 SDK와 모의 Supabase HTTP 응답을 사용합니다.
