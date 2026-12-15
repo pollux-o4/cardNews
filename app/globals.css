@@ -316,3 +316,16 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
   #authBtn{display:block;max-width:5.5em}
 }
 @media(max-width:390px){.nav .logo{font-size:0;gap:0}}
+/* 컴포넌트 카탈로그 (/lab/, 개발용) */
+.catalog{max-width:1200px;margin:0 auto;padding:24px 16px 80px}
+.catalog-phone{max-width:360px}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cat-head button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cat-story{margin:32px 0}
+.cat-story figure{margin:12px 0}
+.cat-story figcaption{font-size:13px;color:var(--sub);margin-bottom:6px}
+.cat-stage{position:relative;height:72px;background:var(--soft);border-radius:12px;max-width:100%}
+.cat-stage .itb{top:10px}
+.cat-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-card{width:100%}
+.cat-card canvas{width:100%;height:auto;display:block;border-radius:8px}
