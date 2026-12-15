@@ -4,7 +4,7 @@
 
 - 명세(SDD): [docs/spec.md](docs/spec.md)
 - 시나리오(BDD): [features/](features/)
-- 테스트(TDD): `npm install && npm test`
+- 테스트(TDD): `npm install && npm test`, 브라우저 끝단: `npx playwright install chromium && npm run build && npm run e2e`
 - 개발 이력과 출시, 커밋 규칙: [docs/release.md](docs/release.md) (`dev`에서 작업, `dev → main` squash 병합이 출시)
 - 로컬 실행: `.env.example`을 `.env.local`로 복사해 값을 채우고 `npm run dev`
 
@@ -56,4 +56,4 @@
 3. Settings > Environment variables에 위 환경변수 세 개 넣기 (Production)
 4. 배포 주소(`https://<이름>.pages.dev`)를 위 `<site>` 자리에 넣고, 다르면 `NEXT_PUBLIC_SITE_URL`도 맞춘 뒤 다시 배포
 
-AUTH-001 브라우저 검증은 `npx playwright install chromium` 후 `npm run e2e`로 실행합니다. 실제 SDK와 모의 Supabase HTTP 응답을 사용합니다.
+AUTH-001 브라우저 검증은 `npx playwright install chromium` 후 `npm run build && npm run e2e`로 UI-002와 함께 실행합니다. AUTH-001은 실제 SDK와 모의 Supabase HTTP 응답을 사용합니다.
