@@ -20,7 +20,7 @@ Next.js App Router, `output: 'export'`로 정적 HTML을 `out/`에 만든다.
 - `lib/editor/`, `lib/cards/`: 원래 아티팩트의 편집기와 카드 그리기 코드. 저장할 때 `cardnews:deck` 이벤트를 보내고, `cardnews:deck-replaced` 이벤트를 받으면 덱을 다시 읽는다.
 - `lib/deckStore.js`: 이 기기 저장소의 덱 읽기·바꾸기와 이벤트 이름.
 - `lib/cloud.js`: 동기화 규칙(순수 함수)과 Supabase 저장 모듈.
-- `components/AuthButton.jsx`: 로그인 버튼·창, 덱 동기화. 편집기와는 위 두 이벤트로만 이어진다.
+- `components/AuthButton.jsx`: AUTH-001 로그인 버튼·창. useAccount가 세션·덱 동기화 담당. 편집기와는 위 두 이벤트로만 이어진다.
 - `lib/site.js`: 사이트 주소와 Supabase 설정. 값은 환경변수 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`에서 읽고, 코드에는 넣지 않는다. 공개 키는 브라우저에 보여도 되는 값이고, 데이터는 RLS로 지킨다.
 - `supabase/migrations/0001_decks.sql`: `decks` 테이블과 RLS.
 
@@ -47,4 +47,4 @@ RLS: 본인 행만 select/insert/update/delete. 익명 사용자는 접근 불�
 OAuth 돌아올 주소 = 현재 페이지의 origin + pathname (해시·쿼리 제외). Supabase Auth의 Site URL과 Redirect URLs에 배포 주소를 넣는다.
 
 ## 설정이 비었을 때
-Supabase 환경변수가 없으면 로그인 버튼을 숨기고 기존 앱처럼 동작한다.
+Supabase 환경변수가 없으면 로그인 창에서 제공자를 비활성화하고 기기 저장을 안내한다.

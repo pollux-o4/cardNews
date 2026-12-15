@@ -286,3 +286,15 @@ button:active:not(:disabled),.btn:active,.tcard:active{transform:scale(.97)}
 .tcard img{aspect-ratio:4/5;background:var(--soft);object-fit:cover}
 .stack img{aspect-ratio:4/5;background:var(--soft)}
 .ed-host{display:contents}
+
+#authDlg{overflow-wrap:anywhere;word-break:keep-all}
+#authDlg [role]{margin-top:14px;font-size:14px}
+#authDlg [role=alert]{color:#b42c20}
+#authDlg button:disabled{opacity:.6;cursor:default}
+@media(max-width:520px){
+  .nav .wrap{gap:4px}
+  .nav .btn{padding:0 9px;font-size:14px;white-space:nowrap}
+  .nav .logo{font-size:15px;white-space:nowrap}
+  #authBtn{display:block;max-width:5.5em}
+}
+@media(max-width:390px){.nav .logo{font-size:0;gap:0}}
