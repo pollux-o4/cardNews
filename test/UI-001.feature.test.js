@@ -121,13 +121,16 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
-  Scenario('글 도구는 칸 위에 자리가 없으면 칸 아래에 뜬다', ({ Given, Then, And }) => {
+  Scenario('글 도구는 다른 글을 가리지 않는 가장 가까운 빈 곳에 뜬다', ({ Given, Then, And }) => {
     let at;
     Given('높이 52px짜리 글 도구가 있다', () => {
-      at = (fieldTop) => toolbarTop({ fieldTop, fieldBottom: 100, barH: 52 });
+      at = (fieldTop, avoid) => toolbarTop({ fieldTop, fieldBottom: 100, barH: 52, avoid });
     });
     Then('칸 위가 200px이면 칸 위 138px에 뜬다', () => expect(at(200)).toBe(138));
     And('칸 위가 30px이면 칸 아래 110px에 뜬다', () => expect(at(30)).toBe(110));
+    And('칸 위가 200px이고 80~130px에 다른 글이 있으면 그 글 위 18px에 뜬다', () =>
+      expect(at(200, [{ top: 80, bottom: 130 }])).toBe(18),
+    );
   });
 
   Scenario('컴포넌트 카탈로그의 모든 상태가 오류 없이 붙는다', ({ Given, When, Then }) => {
